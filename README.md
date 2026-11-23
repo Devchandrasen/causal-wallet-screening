@@ -2,7 +2,7 @@
 
 Python tools for building wallet activity and counterparty features from transactions observed by a wallet-specific cutoff. The repository includes Bitcoin and Ethereum evaluation pipelines, aggregate metrics, and scripts for regenerating the charts.
 
-[Results](#results) · [Regenerate the charts](#regenerate-the-charts) · [Run the pipelines](#run-the-pipelines) · [Repository layout](#repository-layout)
+[Interactive dashboard](https://devchandrasen.github.io/causal-wallet-screening/) · [Results](#results) · [Regenerate the charts](#regenerate-the-charts) · [Run the pipelines](#run-the-pipelines) · [Repository layout](#repository-layout)
 
 ## Results
 
@@ -33,6 +33,8 @@ python analysis/plot_results.py
 ```
 
 The script reads the checked-in CSVs and writes PNGs to `results/figures/`. Use `--output-dir` to write to another directory.
+
+To preview the interactive dashboard locally, run `python analysis/build_dashboard.py` and open `_site/index.html`. GitHub Pages rebuilds from the tracked CSVs when dashboard sources or results change.
 
 ## Run the pipelines
 
@@ -67,6 +69,7 @@ Each pipeline writes aggregate metrics and verification records to its run direc
 | Path | Contents |
 | --- | --- |
 | [`analysis/`](analysis/) | Data reconstruction, training, verification, pinned settings, and chart generation |
+| [`dashboard/`](dashboard/) | Interactive chart interface for GitHub Pages |
 | [`results/`](results/) | 108 aggregate rows for Bitcoin, transaction controls, and completed-profile transfer, plus verification records |
 | [`results/ethereum_56day/`](results/ethereum_56day/) | 36 aggregate metric rows, cohort counts, bootstrap estimates, and verification records |
 | [`CITATION.cff`](CITATION.cff) | Software citation and contributor credits |

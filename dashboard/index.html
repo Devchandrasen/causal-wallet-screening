@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore six Bitcoin and Ethereum wallet-screening evaluations with filters, chart values, and CSV exports.">
+  <meta name="theme-color" content="#102422">
+  <title>Causal Wallet Screening · Results Dashboard</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="results.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to results</a>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#bitcoin-wallet">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Causal Wallet<br> Screening</span>
+      </a>
+      <nav aria-label="Results charts">
+        <div class="nav-group">
+          <p>Wallet benchmarks</p>
+          <a href="#bitcoin-wallet"><span class="nav-icon comparison" aria-hidden="true"></span>Bitcoin screening</a>
+          <a href="#ethereum-wallet"><span class="nav-icon comparison" aria-hidden="true"></span>Ethereum screening</a>
+        </div>
+        <div class="nav-group">
+          <p>Controls and transfer</p>
+          <a href="#bitcoin-horizons"><span class="nav-icon trend" aria-hidden="true"></span>Bitcoin horizons</a>
+          <a href="#ethereum-temporal"><span class="nav-icon windows" aria-hidden="true"></span>Ethereum temporal</a>
+          <a href="#ethereum-bootstrap"><span class="nav-icon interval" aria-hidden="true"></span>Ethereum bootstrap</a>
+          <a href="#profile-transfer"><span class="nav-icon transfer" aria-hidden="true"></span>Profile transfer</a>
+        </div>
+      </nav>
+      <a class="repo-link" href="https://github.com/Devchandrasen/causal-wallet-screening">GitHub repository</a>
+    </aside>
+    <main id="main" class="workspace" tabindex="-1">
+      <header class="page-header">
+        <h1>Wallet screening results</h1>
+        <p>Explore Bitcoin and Ethereum model performance by feature set, observation window, and seed.</p>
+      </header>
+      <p id="status" role="status">Loading results…</p>
+      <noscript><p>Enable JavaScript to use the chart filters, or open the <a href="https://github.com/Devchandrasen/causal-wallet-screening/tree/main/results">aggregate results</a>.</p></noscript>
+      <section id="results" aria-labelledby="chart-title" hidden>
+        <dl class="cohort" aria-label="Test cohort">
+          <div><dt>Test addresses</dt><dd id="total"></dd></div>
+          <div><dt id="positive-label">Positive labels</dt><dd id="positives"></dd></div>
+          <div><dt>Top-1% alert budget</dt><dd id="budget"></dd></div>
+        </dl>
+        <article class="panel">
+          <header class="panel-header">
+            <div>
+              <p class="dataset" id="dataset"></p>
+              <h2 id="chart-title" tabindex="-1"></h2>
+              <p class="chart-description" id="chart-description"></p>
+            </div>
+            <button class="download" id="download" type="button">Download CSV</button>
+          </header>
+          <div class="filters" aria-label="Chart filters">
+            <fieldset id="metric-filter" class="metric-filter">
+              <legend>Metric</legend>
+              <div class="segmented">
+                <label><input type="radio" name="metric" value="ap" checked><span>Average precision</span></label>
+                <label><input type="radio" name="metric" value="p_at_1pct"><span>Precision at 1%</span></label>
+              </div>
+            </fieldset>
+            <div id="select-filters" class="select-filters"></div>
+          </div>
+          <div class="plot-container">
+            <div class="legend" id="legend"></div>
+            <div id="chart" role="group" aria-labelledby="chart-title" aria-describedby="chart-note"></div>
+            <p class="chart-note" id="chart-note"></p>
+          </div>
+        </article>
+        <section class="panel table-panel" aria-labelledby="values-title">
+          <header class="table-header">
+            <h2 id="values-title">Chart values</h2>
+            <a id="source" href="https://github.com/Devchandrasen/causal-wallet-screening/tree/main/results">Source CSV</a>
+          </header>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Chart values table">
+            <table aria-labelledby="values-title">
+              <thead id="values-head"></thead>
+              <tbody id="values-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+      <footer class="footer">Evaluations use retrospective dataset labels. Top-1% precision measures the share of labeled positives among the highest-scored test addresses.</footer>
+    </main>
+  </div>
+</body>
+</html>

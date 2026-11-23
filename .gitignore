@@ -12,4 +12,5 @@ analysis/external_bert4eth_*/
 analysis/external_new_rerun/
 revision_bundle/
 results_preview/
+/_site/
 generated_publication/
