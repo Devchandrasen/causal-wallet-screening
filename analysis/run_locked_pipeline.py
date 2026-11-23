@@ -1,4 +1,4 @@
-"""Portable sequential source-to-publication rerun, without external writes."""
+"""Run reconstruction, fitting, verification and chart generation in sequence."""
 import argparse
 import subprocess
 import sys

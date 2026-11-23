@@ -1,13 +1,10 @@
-"""Independent metric reconstruction, publication tables and vector figures."""
+"""Recompute saved metrics and render charts from the verified results."""
 import argparse
 import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
+from plot_results import plot_bitcoin_results
 from reconstruct_wallet_experiments import evaluate
 from audit_utils import sha256, save_json, environment
 
@@ -17,9 +14,7 @@ METRICS=['ap','precision','recall','f1','roc_auc','brier','p_at_1pct']
 def main():
     p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=Path('analysis/locked_20261002'))
     p.add_argument('--bundle',type=Path,default=Path('revision_bundle'));p.add_argument('--allow-partial',action='store_true')
-    args=p.parse_args();root,bundle=args.root,args.bundle
-    generated=bundle/'generated';figures=bundle/'figures'
-    generated.mkdir(exist_ok=True);figures.mkdir(exist_ok=True)
+    args=p.parse_args();root=args.root
     rows=[];validation_checks=[]
     def add(frame,metadata,counts,expected=None,prefix=False):
         threshold=float(frame.threshold.iloc[0])
@@ -144,120 +139,7 @@ def main():
                                'pair_event_retention':float(group.retained.sum()/group.events.sum()),
                                'pair_event_count':float(group.events.sum()),'retained_event_count':float(group.retained.sum())})
     token_audit=pd.DataFrame(token_rows);token_audit.to_csv(root/'TOKEN_CAP_AUDIT.csv',index=False)
-    # Publication tables, generated from verified rows, never typed cached means.
-    def cell(group,key):
-        values=group[key].astype(float)
-        return f'${values.mean():.4f}\\!\\pm\\!{values.std(ddof=1):.4f}$' if len(values)>1 else f'{values.iloc[0]:.4f}'
-    def table_rows(path,records,keys,stacked=False):
-        lines=[]
-        for label,frame in records:
-            values=[(r'\shortstack{'+f'{frame[k].mean():.4f}'+r'\\$\pm$'+f'{frame[k].std(ddof=1):.4f}'+'}' if stacked and len(frame)>1 else cell(frame,k)) for k in keys]
-            lines.append(' & '.join([label]+values))
-        separator=(r' \\[4pt]' if stacked else r' \\')+'\n'
-        path.write_text(separator.join(lines)+'\n',encoding='utf-8')
-    primary_lines=[]
-    for learner in ['XGBoost','HGB']:
-        for feature in ['activity','activity_sna']:
-            frame=primary[(primary.learner==learner)&(primary.features==feature)]
-            if len(frame):
-                values=[cell(frame,k) for k in ['ap','f1']]+[f'{frame[k].mean():.4f}' for k in ['precision','recall','roc_auc','brier','p_at_1pct']]
-                primary_lines.append(' & '.join([learner,'Activity' if feature=='activity' else 'Activity + causal SNA']+values)+r' \\')
-    primary_lines[-1]=primary_lines[-1][:-3]
-    (generated/'primary_rows.tex').write_text('\n'.join(primary_lines)+'\n',encoding='utf-8')
-    if len(neural):
-        normal=neural[neural.max_tokens==16]
-        records=[]
-        for variant,label in [('tet_activity_sna','TET-4'),('dual_tet_activity_sna','Dual-horizon TET'),('cons_tet_activity_sna','Consistency TET'),('pc_tet_activity_sna','PC-TET')]:
-            frame=normal[normal.variant==variant]
-            if len(frame):records.append((label,frame))
-        table_rows(generated/'objective_ablation_rows.tex',records,['ap','f1','p_at_1pct','brier','prefix_ap','prefix_f1','prefix_p_at_1pct','prefix_brier','mean_full_prefix_gap'],stacked=True)
-        table_rows(generated/'score_diagnostics_rows.tex',records,['score_sd','prefix_score_sd','ece_10bins','prefix_ece_10bins'])
-        cap_records=[]
-        for cap in [8,16,32]:
-            frame=neural[(neural.variant=='pc_tet_activity_sna')&(neural.max_tokens==cap)]
-            if len(frame):cap_records.append((str(cap),frame))
-        table_rows(generated/'token_sensitivity_rows.tex',cap_records,['ap','prefix_ap','brier','mean_full_prefix_gap'])
-    table_rows(generated/'external_rows.tex',[(f'{learner} & '+('Activity' if feature=='activity' else 'Activity + relation'),ext[(ext.learner==learner)&(ext.features==feature)]) for learner in ['XGBoost','MLP'] for feature in ['activity','activity_relation']],['ap','f1','roc_auc','brier','p_at_1pct'])
-    table_rows(generated/'transaction_rows.tex',[(f'{view} & '+('Local' if feature=='local' else '+ causal SNA'),tx[(tx.view==view)&(tx.features==feature)]) for view in ['Elliptic','Elliptic++ tx'] for feature in ['local','local_causal_sna']],['ap','f1','roc_auc'])
-    neural_records=[]
-    wallet_master=master[(master.dataset=='Elliptic++')&(master.task=='wallet H4')]
-    for model,feature,label in [('MLP','activity','MLP & Activity'),('MLP','activity_sna','MLP & Activity + SNA'),
-        ('CausalEgoSAGE','ego_activity','CausalEgoSAGE & Activity + local ego'),('CausalEgoSAGE','ego_activity_sna','CausalEgoSAGE & Activity + local ego + SNA'),
-        ('TET','tet_activity','TET & Activity + temporal tokens'),('TET','tet_activity_sna','TET & Activity + temporal tokens + SNA'),
-        ('PC-TET','pc_tet_activity_sna','PC-TET & Activity + temporal tokens + SNA'),('TGAT (causal adaptation)','activity_sna + two-hop events','TGAT & Activity + SNA + two-hop events')]:
-        frame=wallet_master[(wallet_master.model==model)&(wallet_master.feature_set==feature)&((wallet_master.max_tokens==16)|wallet_master.max_tokens.isna())]
-        if len(frame):neural_records.append((label,frame))
-    table_rows(generated/'neural_rows.tex',neural_records,['ap','f1','roc_auc','brier','p_at_1pct'])
-    # Charts share typography and do not conceal negative results.
-    plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'axes.spines.top':False,'axes.spines.right':False,'savefig.dpi':300})
-    colors=['#8299b5','#164e79']
-    fig,axes=plt.subplots(1,2,figsize=(9,3.1),layout='constrained')
-    for ax,view,data in [(axes[0],'Wallet addresses',primary[primary.learner=='XGBoost']),(axes[1],'Linked transaction controls',tx)]:
-        if ax is axes[0]:
-            for j,feature in enumerate(['activity','activity_sna']):
-                d=data[data.features==feature][['ap','f1','p_at_1pct']]
-                ax.bar(np.arange(3)+(j-.5)*.33,d.mean(),.33,yerr=d.std(ddof=1),capsize=3,color=colors[j],label=['Activity','Activity + causal SNA'][j])
-            ax.set_xticks(range(3),['AP','F1','P@1%']);ax.set_ylim(0,.7)
-        else:
-            for j,feature in enumerate(['local','local_causal_sna']):
-                values=[data[(data.view==v)&(data.features==feature)].ap for v in ['Elliptic','Elliptic++ tx']]
-                ax.bar(np.arange(2)+(j-.5)*.33,[v.mean() for v in values],.33,yerr=[v.std(ddof=1) for v in values],capsize=3,color=colors[j],label=['Local','Local + causal SNA'][j])
-            ax.set_xticks(range(2),['Elliptic','Elliptic++ tx']);ax.set_ylabel('Average precision');ax.set_ylim(0,.85)
-        ax.set_title(view);ax.legend(fontsize=8,frameon=False);ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
-    fig.savefig(figures/'fig3_main_results.pdf');plt.close(fig)
-    h=pd.read_csv(root/'horizons'/'metrics.csv')
-    fig,ax=plt.subplots(figsize=(4.7,2.8),layout='constrained')
-    for j,feature in enumerate(['activity','activity_sna']):
-        d=h[h.features==feature];ax.plot(d.horizon,d.ap,'o-',label=['Activity','Activity + causal SNA'][j],color=colors[j])
-    ax.set(xlabel='Observation horizon (time steps)',ylabel='Average precision',xticks=[1,2,4,8],ylim=(0,.45));ax.legend(frameon=False);ax.grid(alpha=.2)
-    fig.savefig(figures/'fig4_horizon_sensitivity.pdf');plt.close(fig)
-    imp=pd.read_csv(root/'controls'/'permutation_importance.csv').groupby('feature').ap_decrease.agg(['mean','std']).sort_values('mean').tail(8)
-    fig,ax=plt.subplots(figsize=(4.7,3),layout='constrained')
-    ax.barh(imp.index.str.replace('_',' '),imp['mean'],xerr=imp['std'],color=colors[1],capsize=2)
-    ax.set(xlabel='Validation AP decrease',title='Fixed-horizon wallet features');ax.grid(axis='x',alpha=.2)
-    fig.savefig(figures/'fig5_feature_importance.pdf');plt.close(fig)
-    # Explanatory diagrams are vector-authored from the stated protocol.
-    def box(ax,x,y,w,h,text,color='#edf3f8'):
-        ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.012',facecolor=color,edgecolor='#33536e',linewidth=1))
-        ax.text(x+w/2,y+h/2,text,ha='center',va='center',fontsize=9)
-    fig,ax=plt.subplots(figsize=(10,3.2));ax.set(xlim=(0,1),ylim=(0,1));ax.axis('off')
-    ax.text(.02,.91,'Potential non-causal path',weight='bold',fontsize=11)
-    ax.text(.02,.44,'Proposed leakage-safe path',weight='bold',fontsize=11)
-    top=['Completed graph and\nlifetime summaries','Duplicate/repeated\nwallet rows','Row-based partition\nand test-led selection','Retrospective\nrecognition']
-    bottom=['Deduplicated\naddress events','First appearance\none cohort per wallet','Wallet-specific cutoff\ncausal features','Train then validation\nfreeze and future score']
-    for y,items in [(.58,top),(.1,bottom)]:
-        for i,text in enumerate(items):
-            x=.025+i*.25;box(ax,x,y,.205,.24,text,'#faeded' if y>.5 else '#edf3f8')
-            if i<3:ax.annotate('',xy=(x+.242,y+.12),xytext=(x+.21,y+.12),arrowprops={'arrowstyle':'->','color':'#33536e'})
-    fig.savefig(figures/'fig1_protocol_audit.png',bbox_inches='tight');plt.close(fig)
-    fig,ax=plt.subplots(figsize=(7,2.8));ax.set(xlim=(0,1),ylim=(0,1));ax.axis('off')
-    ax.scatter([.3,.08,.12,.5,.62],[.5,.8,.15,.8,.2],s=[1000,500,500,500,500],c=['#164e79']+['#a9c3d9']*4)
-    for x,y in [(.08,.8),(.12,.15),(.5,.8)]:ax.annotate('',xy=(x,y),xytext=(.3,.5),arrowprops={'arrowstyle':'->','color':'#164e79','lw':2})
-    ax.annotate('',xy=(.62,.2),xytext=(.3,.5),arrowprops={'arrowstyle':'->','color':'#888','linestyle':'--','lw':2})
-    ax.text(.3,.5,'Wallet',ha='center',va='center',color='white',fontsize=9)
-    ax.text(.72,.62,'Visible interactions\ntime <= wallet cutoff',fontsize=9)
-    ax.text(.72,.24,'Later interaction\nexcluded',fontsize=9,color='#666')
-    fig.savefig(figures/'fig2_causal_actor_snapshot.png',bbox_inches='tight');plt.close(fig)
-    fig,ax=plt.subplots(figsize=(10,3.3));ax.set(xlim=(0,1),ylim=(0,1));ax.axis('off')
-    for y,horizon in [(.68,2),(.13,4)]:
-        box(ax,.01,y,.22,.21,f'{horizon}-step causal view\nindependently reconstructed')
-        box(ax,.29,y,.2,.21,'Activity and SNA\ncounterparty tokens')
-        ax.annotate('',xy=(.285,y+.105),xytext=(.235,y+.105),arrowprops={'arrowstyle':'->'})
-        ax.annotate('',xy=(.55,.5),xytext=(.5,y+.105),arrowprops={'arrowstyle':'->'})
-    box(ax,.55,.36,.18,.27,'Shared TET encoder\nmasked attention')
-    box(ax,.80,.65,.17,.2,'Prefix probability p2')
-    box(ax,.80,.15,.17,.2,'Full probability p4')
-    for y in [.75,.25]:ax.annotate('',xy=(.795,y),xytext=(.735,.5),arrowprops={'arrowstyle':'->'})
-    ax.text(.85,.47,'BCE4 + 0.5 BCE2\n+ 0.2 (p4 - p2)^2',ha='center',fontsize=9)
-    ax.text(.55,.01,'Checkpoint: full-view validation AP. Thresholds: matching validation views only.',ha='center',fontsize=9)
-    fig.savefig(figures/'fig6_pctet_architecture.pdf',bbox_inches='tight');plt.close(fig)
-    fig,ax=plt.subplots(figsize=(10,3.1));ax.set(xlim=(0,1),ylim=(0,1));ax.axis('off')
-    ax.text(.5,.93,'Early screening of wallet addresses',ha='center',weight='bold',fontsize=15)
-    box(ax,.02,.26,.24,.5,'First appearance\n4-step causal history\none sample per address')
-    box(ax,.34,.26,.3,.5,'Activity + counterparty network\nAP 0.1360 to 0.3508\nF1 0.2587 to 0.4370\nP@1% 0.2157 to 0.5882')
-    box(ax,.71,.26,.27,.5,'Shared two-view TET\nobjective-component ablation\nTemporal shift persists\nExternal top-alert failure')
-    for x in [.26,.64]:ax.annotate('',xy=(x+.073,.51),xytext=(x+.006,.51),arrowprops={'arrowstyle':'->','lw':1.7})
-    ax.text(.5,.06,'Chronological holdout previously examined; completed-profile transfer is not a causal replication.',ha='center',fontsize=9)
-    fig.savefig(figures/'graphical_abstract.pdf',bbox_inches='tight');fig.savefig(figures/'graphical_abstract.png',bbox_inches='tight');plt.close(fig)
+    plot_bitcoin_results(master, args.bundle / 'figures')
+
 
 if __name__=='__main__':main()

@@ -1,57 +1,74 @@
-# Causal wallet screening
+# Causal Wallet Screening
 
-Research code for **Causal Wallet Screening with Counterparty Features and Prefix-Consistent Temporal Learning**, by Ashish Pandey, Chandrasen Pandey and Stuti Pandey.
+Python tools for building wallet activity and counterparty features from transactions observed by a wallet-specific cutoff. The repository includes Bitcoin and Ethereum evaluation pipelines, aggregate metrics, and scripts for regenerating the charts.
 
-The experiments reconstruct a wallet's activity and counterparty distribution from events available by its decision cutoff. The primary Bitcoin task uses four Elliptic++ time steps. The temporal model compares separately reconstructed full and prefix views. Classical, local relational and two-hop TGAT comparisons, temporal-shift controls and Ethereum profile transfer are included.
+[Results](#results) · [Regenerate the charts](#regenerate-the-charts) · [Run the pipelines](#run-the-pipelines) · [Repository layout](#repository-layout)
 
-## Public deposit contents
+## Results
 
-`analysis/` contains the executable reconstruction, learner, campaign and verification scripts, pinned configuration and environment requirements. `results/MASTER_RESULTS.csv` records all 108 revised Bitcoin/profile-transfer metric rows. `results/ethereum_56day/` adds 36 full/prefix metric rows from 24 fitted runs on a separately released timestamped Ethereum corpus. Independent metric, validation-threshold and source-provenance checks accompany the results.
+### Bitcoin · Elliptic++
 
-This code-and-summary deposit does **not** include raw datasets, reviewer correspondence, submission documents, large fitted checkpoints, or per-address predictions. The complete fitted-run supplement is separate. A DOI has not been registered. Public visibility is not an assertion that a reuse license has been granted: the authors have not yet selected a code license. Source datasets remain subject to their own terms.
+![Dot plots comparing activity-only and counterparty-enhanced features. Average precision and top-1% precision rise for both XGBoost and MLP on the four-step Bitcoin holdout.](results/figures/bitcoin-tabular.png)
 
-## Input sources
+### Ethereum · BERT4ETH transaction archives
 
-- [Elliptic++](https://github.com/git-disl/EllipticPlusPlus), commit `08fe6aded83afb97bf5a79a71130f542ca783c2e`. Obtain the linked actor files `txs_features.csv`, `wallets_classes.csv`, `AddrTx_edgelist.csv`, and `TxAddr_edgelist.csv`. The repository checkout also supplies the transaction-class and transaction-edge files for linked controls.
-- [Real-CATS](https://github.com/sjdseu/Real-CATS), commit `99623a1e588500d84379d58f17ec38e2d1816ed3`, with `BE.tsv`, `CE.tsv`, and `Sup-CATS.tsv`.
-- [BERT4ETH](https://github.com/git-disl/BERT4ETH), commit `9513ea4c5f8b7a411960b8a5f0a0a9c836d86647`, is the source for the separate timestamped Ethereum replication. Its authors link phishing and normal transaction archives in their README. The external experiment is completed. This repository's commit `99b0723a2a30d3619197e9f1ab35ac8cc28e6ba0`, timestamped 03:16:50 UTC on 3 October 2026, contains the protocol before all external fitting. This is a public local protocol freeze, not registered preregistration.
+![Dot plots showing that counterparty features increase average precision for both models in the 56-day Ethereum test. Top-1% precision rises for XGBoost and falls for MLP.](results/figures/ethereum-tabular.png)
 
-## Reproduce the primary campaign
+| Chart | What it shows | Source data |
+| --- | --- | --- |
+| [Bitcoin observation horizons](results/figures/bitcoin-horizons.png) | XGBoost at 1, 2, 4, and 8 time steps on the same test addresses | [Bitcoin and transfer metrics](results/MASTER_RESULTS.csv) |
+| [Ethereum temporal models](results/figures/ethereum-temporal.png) | Average precision at 28 and 56 days across four training objectives | [Ethereum metrics](results/ethereum_56day/MASTER_EXTERNAL_RESULTS.csv) |
+| [Ethereum average precision gains](results/figures/ethereum-bootstrap.png) | Per-seed feature gains with paired 95% bootstrap intervals | [Bootstrap estimates](results/ethereum_56day/paired_bootstrap.csv) |
+| [Real-CATS → Sup-CATS transfer](results/figures/profile-transfer.png) | Ranking and alert precision on completed Ethereum profiles | [Bitcoin and transfer metrics](results/MASTER_RESULTS.csv) |
 
-Use a separate Python environment. The recorded versions are Python 3.12.10, NumPy 2.3.5, pandas 2.3.3, scikit-learn 1.8.0, XGBoost 3.2.0 and PyTorch 2.11.0+cu128. Install `analysis/requirements_analysis.txt`, choosing an official PyTorch wheel appropriate for your hardware. GPU results can have residual nondeterminism.
+Top-1% precision measures the share of labeled positives among the highest-scored 1% of test addresses, rounding the budget up to a whole address. The evaluations use retrospective dataset labels. Scores describe addresses and cannot establish a person's identity or conduct.
 
-```text
-python analysis/run_locked_pipeline.py --elliptic-data PATH_TO_ACTOR_FILES --elliptic-repo PATH_TO_ELLIPTIC_CHECKOUT --real-cats PATH_TO_REAL_CATS --output analysis/new_rerun --bundle generated_publication
+## Regenerate the charts
+
+Use Python 3.12 in a virtual environment and run these commands from the repository root.
+
+```sh
+python -m pip install pandas==2.3.3 matplotlib==3.11.0
+python analysis/plot_results.py
 ```
 
-Use a fresh output directory. `--resume` is for continuing the same unchanged configuration, not for comparing changed settings. This command fits models and generates publication tables/figures, but does not submit or publish anything.
+The script reads the checked-in CSVs and writes PNGs to `results/figures/`. Use `--output-dir` to write to another directory.
 
-The full fitted supplement permits verification without fitting:
+## Run the pipelines
 
-```text
-python analysis/summarize_locked_results.py --root analysis/locked_20261002 --bundle generated_publication
-python analysis/verify_thresholds.py --root analysis/locked_20261002
+Install the experiment environment with `python -m pip install -r analysis/requirements_analysis.txt`. The recorded runs used Python 3.12.10 and the CUDA 12.8 build of PyTorch. Select the PyTorch build for your machine.
+
+### Bitcoin and completed-profile transfer
+
+- **Elliptic++** uses `txs_features.csv`, `wallets_classes.csv`, `AddrTx_edgelist.csv`, and `TxAddr_edgelist.csv`. The transaction controls also read `txs_classes.csv` and `txs_edgelist.csv` from the checkout's `Transactions Dataset/` directory. [Pinned Elliptic++ checkout](https://github.com/git-disl/EllipticPlusPlus/tree/08fe6aded83afb97bf5a79a71130f542ca783c2e)
+- **Real-CATS and Sup-CATS** use `BE.tsv`, `CE.tsv`, and `Sup-CATS.tsv`. [Pinned Real-CATS checkout](https://github.com/sjdseu/Real-CATS/tree/99623a1e588500d84379d58f17ec38e2d1816ed3)
+
+```sh
+python analysis/run_locked_pipeline.py --elliptic-data PATH_TO_ACTOR_FILES --elliptic-repo PATH_TO_ELLIPTIC_CHECKOUT --real-cats PATH_TO_REAL_CATS --output analysis/new_rerun --bundle results_preview/bitcoin
 ```
 
-These verification commands require that supplement's prediction and derived-view files, which are not part of this lightweight Git repository. The public aggregate checks do not substitute for the missing predictions.
+Start each new run in a fresh output directory. Use `--resume` to continue with the same configuration.
 
-## Reproduce the separate Ethereum experiment
+### Timestamped Ethereum
 
-Obtain the two author-linked transaction archives and pinned `Data/phisher_account.txt`. Name the archives `BERT4ETH_phish.zip` and `BERT4ETH_normal.zip` in your data directory. The observed release covers June 2017 to March 2022 and contains 5,661 unique label-list entries, rather than assuming the broader period/counts in the original paper. Exact hashes and raw directional counts are in `results/ethereum_56day/PREPARED.json`.
+Place the phishing and normal transaction archives in one directory as `BERT4ETH_phish.zip` and `BERT4ETH_normal.zip`, alongside `phisher_account.txt` from the source checkout. [Pinned BERT4ETH checkout](https://github.com/git-disl/BERT4ETH/tree/9513ea4c5f8b7a411960b8a5f0a0a9c836d86647)
 
-```text
+```sh
 python analysis/bert4eth_causal_replication.py prepare --data PATH_TO_BERT4ETH_FILES --output analysis/external_new_rerun
 python analysis/bert4eth_causal_replication.py tabular --output analysis/external_new_rerun
 python analysis/bert4eth_causal_replication.py neural --output analysis/external_new_rerun
-python analysis/summarize_bert4eth_replication.py --root analysis/external_new_rerun --bundle generated_publication
+python analysis/summarize_bert4eth_replication.py --root analysis/external_new_rerun --bundle results_preview/ethereum
 ```
 
-The cohort has 18,148 training, 3,650 validation and 3,760 test wallets. Every wallet has a 56-day full and 28-day prefix view; chronological cohorts have embargoes longer than 56 days. The test has 136 phishing labels and a 38-address top-1-percent budget. All three seeds and four temporal objectives are reported without test-selected settings. Ethereum models train on the external training cohort from scratch; this is not zero-shot Bitcoin transfer or a reproduced BERT4ETH architecture.
+Each pipeline writes aggregate metrics and verification records to its run directory and PNG charts under the `--bundle` directory. Rechecking metrics and thresholds from individual predictions requires the files generated during fitting.
 
-XGBoost activity/SNA AP is 0.4457/0.5784; MLP AP is 0.5429/0.6046. Six paired 500-resample AP intervals exclude zero. XGBoost top-alert precision increases, but MLP top-alert precision declines. PC-TET's added consistency effect over dual supervision is small. Source sampling, first observation in bounded histories and retrospective labels limit operational interpretation.
+## Repository layout
 
-## Interpretation
+| Path | Contents |
+| --- | --- |
+| [`analysis/`](analysis/) | Data reconstruction, training, verification, pinned settings, and chart generation |
+| [`results/`](results/) | 108 aggregate rows for Bitcoin, transaction controls, and completed-profile transfer, plus verification records |
+| [`results/ethereum_56day/`](results/ethereum_56day/) | 36 aggregate metric rows, cohort counts, bootstrap estimates, and verification records |
+| [`CITATION.cff`](CITATION.cff) | Software citation and contributor credits |
 
-The Bitcoin chronological holdout was examined in the earlier study. These revised results are audited historical evaluations, not preregistered confirmation. Counterparty features improve the primary tabular ranking, but temporal deterioration persists. The consistency term contributes little additional stability beyond prefix supervision in the four-way ablation. Real-CATS/Sup-CATS completed-profile transfer performs poorly at the top alert budget and is not an eight-week causal replication.
-
-Addresses are pseudonymous ledger identifiers, not verified people. Model outputs are screening scores, not evidence of identity or criminal conduct. Metrics and uncertainty are conditional on dataset sampling and retrospective labels.
+Obtain the source datasets from their respective providers. Their terms apply.

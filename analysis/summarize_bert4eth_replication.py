@@ -1,4 +1,4 @@
-"""Independently verify saved external predictions and generate aggregate tables."""
+"""Verify saved Ethereum predictions and render charts from aggregate results."""
 import argparse
 import json
 from pathlib import Path
@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, f1_score, precision_score, recall_score, roc_auc_score, brier_score_loss
 from audit_utils import sha256, save_json, utc_now
+from plot_results import plot_ethereum_results
 
 
 def independent_metrics(prediction, score_column="score", threshold_column="threshold"):
@@ -40,7 +41,6 @@ def main():
     parser.add_argument("--root", type=Path, default=Path("analysis/external_bert4eth_20261003"))
     parser.add_argument("--bundle", type=Path, default=Path("revision_bundle"))
     args = parser.parse_args()
-    (args.bundle / "generated").mkdir(parents=True, exist_ok=True)
     checks, all_rows, summaries = [], [], []
     root = args.root
     prepared = json.loads((root / "PREPARED.json").read_text())
@@ -85,7 +85,8 @@ def main():
             np.testing.assert_allclose(gap, expected.mean_full_prefix_gap, rtol=0, atol=1e-10)
             neural.append({"model": variant, "seed": seed, "ap": expected.ap, "f1": expected.f1,
                            "p_at_1pct": expected.p_at_1pct, "prefix_ap": expected.prefix_ap, "gap": gap})
-    pd.DataFrame(all_rows).to_csv(root / "MASTER_EXTERNAL_RESULTS.csv", index=False)
+    master = pd.DataFrame(all_rows)
+    master.to_csv(root / "MASTER_EXTERNAL_RESULTS.csv", index=False)
     bootstrap = []
     for model in ["XGBoost", "MLP"]:
         for seed in [13, 42, 97]:
@@ -101,7 +102,8 @@ def main():
             bootstrap.append({"model": model, "seed": seed, "n": len(y), "replicates": 500,
                 "ap_difference": average_precision_score(y, scores.activity_sna) - average_precision_score(y, scores.activity),
                 "lower": float(np.quantile(differences, .025)), "upper": float(np.quantile(differences, .975))})
-    pd.DataFrame(bootstrap).to_csv(root / "paired_bootstrap.csv", index=False)
+    intervals = pd.DataFrame(bootstrap)
+    intervals.to_csv(root / "paired_bootstrap.csv", index=False)
     def summarise(group):
         return {key: float(group[key].mean()) for key in group.select_dtypes(include=[np.number]).columns} | {
             key + "_sd": float(group[key].std(ddof=1)) for key in group.select_dtypes(include=[np.number]).columns}
@@ -112,25 +114,14 @@ def main():
         summaries.append({"model": model, "features": "activity_sna", **summarise(group)})
     summary = pd.DataFrame(summaries)
     summary.to_csv(root / "SUMMARY_EXTERNAL_RESULTS.csv", index=False)
-    names = {"tet_activity_sna": "TET-4", "dual_tet_activity_sna": "Dual-horizon TET", "cons_tet_activity_sna": "Consistency TET", "pc_tet_activity_sna": "PC-TET"}
-    def cell(row, name):
-        return f"{row[name]:.4f} $\\pm$ {row[name + '_sd']:.4f}"
-    tab_rows, objective_rows = [], []
-    for row in summaries:
-        if row["model"] in names:
-            objective_rows.append(names[row["model"]] + " & " + " & ".join(cell(row, name) for name in ["ap", "prefix_ap", "gap"]))
-        else:
-            tab_rows.append(row["model"] + " & " + ("Activity" if row["features"] == "activity" else "Activity + SNA") + " & " +
-                            " & ".join(cell(row, name) for name in ["ap", "f1", "p_at_1pct"]))
-    (args.bundle / "generated/bert4eth_tabular_rows.tex").write_text(" \\\\\n".join(tab_rows), encoding="utf-8")
-    (args.bundle / "generated/bert4eth_objective_rows.tex").write_text(" \\\\\n".join(objective_rows), encoding="utf-8")
     save_json(root / "EXTERNAL_VERIFICATION.json", {"timestamp": utc_now(), "protocol_sha256": frozen["protocol_sha256"],
                 "verification_script_sha256": sha256(Path(__file__)),
                 "metric_and_threshold_rows_verified": len(checks), "checks": checks, "bootstrap_rows": bootstrap,
                 "numerical_tolerance": "1e-10, except Brier 1e-7 for float32/float64 promotion in the combined tabular predictions",
                 "data_cutoff_and_disjointness_checks": "passed", "test_alert_count": int(np.ceil(.01 * prepared["cohort_counts"][0]["0"] + .01 * prepared["cohort_counts"][0]["1"]))})
     print(summary[["model", "features", "ap", "f1", "p_at_1pct", "prefix_ap", "gap"]].to_string(index=False))
-    print(pd.DataFrame(bootstrap).to_string(index=False))
+    plot_ethereum_results(master, intervals, pd.DataFrame(prepared["cohort_counts"]), args.bundle / "figures")
+    print(intervals.to_string(index=False))
 
 
 if __name__ == "__main__":

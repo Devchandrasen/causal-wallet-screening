@@ -21,6 +21,5 @@
   "permutation_repetitions": 10,
   "bootstrap_repetitions": 500,
   "bootstrap_seed": 2026,
-  "calibration": "Platt logistic fit on validation scores only; no test recalibration or test-selected orientation",
-  "historical_limit": "Original submission contains no code, validation thresholds or prediction files; exact historical discrepancy cannot be causally attributed from rounded paper values."
+  "calibration": "Platt logistic fit on validation scores only; no test recalibration or test-selected orientation"
 }

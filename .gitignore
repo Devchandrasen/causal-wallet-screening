@@ -8,4 +8,8 @@ data/
 *.parquet
 analysis/locked_*/
 analysis/new_rerun/
+analysis/external_bert4eth_*/
+analysis/external_new_rerun/
+revision_bundle/
+results_preview/
 generated_publication/

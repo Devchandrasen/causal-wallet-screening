@@ -9,4 +9,3 @@ pyarrow==24.0.0
 matplotlib==3.11.0
 # GPU runs used the torch 2.11.0+cu128 wheel (CUDA 12.8).
 # Use the appropriate official PyTorch wheel index for the target machine.
-# Document authoring is optional and uses the Codex bundled python-docx runtime.

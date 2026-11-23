@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "Please cite this research code repository and the associated manuscript."
-title: "Causal Wallet Screening with Counterparty Features and Prefix-Consistent Temporal Learning"
+message: "Cite this software repository using the metadata below."
+title: "Causal Wallet Screening"
 type: software
 authors:
   - family-names: Pandey
@@ -11,4 +11,4 @@ authors:
     given-names: Stuti
 repository-code: "https://github.com/Devchandrasen/causal-wallet-screening"
 date-released: 2026-10-03
-abstract: "Executable cutoff-safe wallet-screening experiments, fixed configurations and aggregate verification results for retrospective Bitcoin and Ethereum address tasks."
+abstract: "Wallet-screening software, reproducible charts and aggregate evaluation records for Bitcoin and Ethereum datasets."
