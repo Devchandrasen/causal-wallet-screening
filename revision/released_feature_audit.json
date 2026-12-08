@@ -1,0 +1,36 @@
+{
+  "wallet_feature_sha256": "317daca2810c355ddfdb8c0dab34cf11d1aa90567fe975090c7e5a901386eb77",
+  "test_wallets": 56053,
+  "matched_with_released_row_by_cutoff": 56053,
+  "matched_with_post_cutoff_transaction": 403,
+  "confirmed_count_leakage_with_matching_released_total": 403,
+  "examples": [
+    {
+      "Time step": 37,
+      "first_step": 37,
+      "cutoff": 40,
+      "last_observed_step": 42,
+      "cutoff_tx": 1,
+      "total_txs": 2.0,
+      "lifetime_in_blocks": 10088.0
+    },
+    {
+      "Time step": 37,
+      "first_step": 37,
+      "cutoff": 40,
+      "last_observed_step": 42,
+      "cutoff_tx": 1,
+      "total_txs": 2.0,
+      "lifetime_in_blocks": 10087.0
+    },
+    {
+      "Time step": 37,
+      "first_step": 37,
+      "cutoff": 40,
+      "last_observed_step": 42,
+      "cutoff_tx": 1,
+      "total_txs": 2.0,
+      "lifetime_in_blocks": 10083.0
+    }
+  ]
+}

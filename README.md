@@ -2,7 +2,22 @@
 
 Python tools for building wallet activity and counterparty features from transactions observed by a wallet-specific cutoff. The repository includes Bitcoin and Ethereum evaluation pipelines, aggregate metrics, and scripts for regenerating the charts.
 
-[Interactive dashboard](https://devchandrasen.github.io/causal-wallet-screening/) · [Results](#results) · [Regenerate the charts](#regenerate-the-charts) · [Run the pipelines](#run-the-pipelines) · [Repository layout](#repository-layout)
+## Matched wallet-screening revision
+
+The [revision results](revision/) contain the four-step Bitcoin matched comparison, the released wallet-feature audit, the validation-threshold sweep, paired cutoff-block sensitivity, and the rerun of the 56-day Ethereum tabular models. The [reconciliation table](revision/reconciliation.csv) records differences from the earlier runs.
+
+With the pinned source data and dependencies listed below, run the following from the repository root.
+
+~~~sh
+python analysis/mandatory_revision.py --data PATH_TO_ELLIPTIC_FILES --output PATH_TO_NEW_BITCOIN_RUN
+python analysis/audit_released_wallet_features.py --data PATH_TO_ELLIPTIC_FILES --output PATH_TO_NEW_BITCOIN_RUN/released_feature_audit.json
+python analysis/bert4eth_causal_replication.py prepare --data PATH_TO_BERT4ETH_FILES --output PATH_TO_NEW_ETHEREUM_RUN
+python analysis/bert4eth_causal_replication.py tabular --output PATH_TO_NEW_ETHEREUM_RUN
+~~~
+
+Include the pinned Elliptic++ file wallets_features.csv for the audit. The cutoff-block analysis uses six CPU threads and 2,000 resamples by default. The Ethereum rerun used OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, and MKL_NUM_THREADS set to 6. Keep the generated address-level scores and fitted models in the local experiment directories. The code is distributed under the [MIT License](LICENSE). Source datasets remain under their respective providers' terms.
+
+[Earlier results dashboard](https://devchandrasen.github.io/causal-wallet-screening/) · [Results](#results) · [Regenerate the charts](#regenerate-the-charts) · [Run the pipelines](#run-the-pipelines) · [Repository layout](#repository-layout)
 
 ## Results
 

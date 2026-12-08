@@ -1,0 +1,14 @@
+{
+  "bitcoin_prediction_groups": 21,
+  "ethereum_prediction_groups": 12,
+  "pinned_bitcoin_sources": "passed",
+  "pinned_ethereum_sources": "passed",
+  "released_feature_audit_rerun": "passed",
+  "post_cutoff_invariance": "passed",
+  "cohort_and_threshold_reconciliation": "passed",
+  "earlier_reference_rows_compared": 20,
+  "source_sha256": {
+    "mandatory_revision.py": "74af0465b4d7b0bd42367904ff70bd0f935d3289c2e2d322f3d697f5a9d4c88f",
+    "audit_released_wallet_features.py": "3b26dbb065a0915cd461ccb98d6e3edf2497b9e28cad174d76c46091840a0a97"
+  }
+}

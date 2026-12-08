@@ -1,0 +1,46 @@
+{
+  "cohorts": {
+    "test": {
+      "size": 56053,
+      "sum": 2155
+    },
+    "train": {
+      "size": 152613,
+      "sum": 7624
+    },
+    "validation": {
+      "size": 34217,
+      "sum": 2771
+    }
+  },
+  "changed_test_wallets": 403,
+  "post_cutoff_test_wallets": 403,
+  "lifetime_endpoint": 49,
+  "post_cutoff_invariance": "passed",
+  "uncertainty": {
+    "components": 3437,
+    "positive_components": 60,
+    "max_wallet_share": 0.8384386205912262,
+    "max_positive_share": 0.8626450116009281,
+    "method": "four-cutoff moving block sensitivity",
+    "draws": 2000
+  },
+  "sources": {
+    "AddrTx_edgelist.csv": "f5f903f752387f66a1bccaeff54e293b2e8470fcddf5eb56b88aa06fd23a8f3b",
+    "TxAddr_edgelist.csv": "9f5afbdde7bc3d91fb7a4655be55799d6504cd0063ae55a0753a5a41189932b8",
+    "txs_features.csv": "2db326ec8ddb68f1d810c1834e1ff62e0a8300378f0984a1e3b2ca82a439821b",
+    "wallets_classes.csv": "4e5132c99f941666bf1fefd4100a1428d339c9252ec6987909e1adf8eac902f9",
+    "wallets_features.csv": "317daca2810c355ddfdb8c0dab34cf11d1aa90567fe975090c7e5a901386eb77"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.8.0",
+    "xgboost": "3.2.0",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU"
+  }
+}

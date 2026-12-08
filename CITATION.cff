@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Cite this software repository using the metadata below."
 title: "Causal Wallet Screening"
 type: software
+license: MIT
 authors:
   - family-names: Pandey
     given-names: Ashish
