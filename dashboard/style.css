@@ -304,12 +304,13 @@ td.decrease { color: #9a3a28; font-weight: 650; }
     height: auto;
     padding: 1rem;
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: .75rem;
   }
   .brand { margin: 0; grid-area: 1 / 1; }
-  .brand br { display: none; }
+  .brand { font-size: .92rem; }
+  .brand span:last-child { overflow-wrap: anywhere; }
   .brand-mark { flex-basis: 2rem; height: 2rem; padding-bottom: .38rem; border-radius: .55rem; }
   .repo-link { margin: 0; padding: 0; border: 0; grid-area: 1 / 2; text-align: right; }
   .rail nav { grid-area: 2 / 1 / 3 / 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem; }
