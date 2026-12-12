@@ -6,7 +6,10 @@ on:
     paths:
       - dashboard/**
       - results/**
+      - revision/**
+      - verification/xgboost_controlled_runs.csv
       - analysis/build_dashboard.py
+      - analysis/combine_experiments.py
       - .github/workflows/dashboard-pages.yml
   workflow_dispatch:
 

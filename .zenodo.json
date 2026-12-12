@@ -1,0 +1,13 @@
+{
+  "title": "Cutoff-Safe Counterparty Features and Temporal Models",
+  "upload_type": "software",
+  "description": "<p>Version 2.0.0 combines the historical Bitcoin and Ethereum wallet-screening experiments, the matched four-step Bitcoin and 56-day Ethereum reruns, and controlled XGBoost replays. It includes reproducible software, an index of 207 aggregate metric rows, validation-threshold and reconciliation records, and an interactive dashboard.</p>",
+  "creators": [
+    {"name": "Pandey, Ashish"},
+    {"name": "Pandey, Chandrasen"},
+    {"name": "Pandey, Stuti"}
+  ],
+  "license": "mit",
+  "version": "2.0.0",
+  "keywords": ["wallet screening", "cutoff-safe features", "Bitcoin", "Ethereum", "reproducibility"]
+}

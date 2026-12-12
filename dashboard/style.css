@@ -121,6 +121,8 @@ a { color: var(--teal); }
 h1, h2, p, dl, dd, fieldset { margin: 0; }
 h1 { font-size: clamp(1.95rem, 4vw, 3.02rem); letter-spacing: -.052em; line-height: 1.08; font-weight: 730; }
 .page-header p { margin-top: .65rem; color: var(--muted); line-height: 1.55; }
+.project-links { display: flex; gap: .4rem 1rem; flex-wrap: wrap; margin-top: .7rem; font-size: .88rem; font-weight: 650; }
+.project-links a { text-underline-offset: .2em; }
 #status { color: var(--muted); padding-block: 1rem; }
 .cohort {
   display: grid;

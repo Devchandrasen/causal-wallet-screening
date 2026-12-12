@@ -1,0 +1,2 @@
+dataset,profile,seed,features,ap,f1,precision,recall,roc_auc,brier,p_at_1pct,threshold,validation_f1,test_alerts,test_true_positives,validation_score_sha256,test_score_sha256,effective_booster_nthread,score_dtype
+bitcoin,only_openmp_six,97,activity_sna,0.35113502523844103,0.4126149802890933,0.346469104665826,0.5099767981438516,0.8244297361889809,0.1619333177804947,0.5882352941176471,0.8321065902709961,0.7991567650440782,3172,1099,a56f2214f7d9eafcde31eaddae933cd48cd3198a25d940133427a5bad5d60b80,b57b20b190d28a59855343022c15ddd0c0c1470c6a73910bd9c6c58c2df7fb2f,-1,float32

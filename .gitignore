@@ -13,4 +13,5 @@ analysis/external_new_rerun/
 revision_bundle/
 results_preview/
 /_site/
+/runs/
 generated_publication/

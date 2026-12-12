@@ -1,0 +1,238 @@
+{
+  "verified_raw_sources": {
+    "AddrTx_edgelist.csv": "f5f903f752387f66a1bccaeff54e293b2e8470fcddf5eb56b88aa06fd23a8f3b",
+    "TxAddr_edgelist.csv": "9f5afbdde7bc3d91fb7a4655be55799d6504cd0063ae55a0753a5a41189932b8",
+    "txs_features.csv": "2db326ec8ddb68f1d810c1834e1ff62e0a8300378f0984a1e3b2ca82a439821b",
+    "wallets_classes.csv": "4e5132c99f941666bf1fefd4100a1428d339c9252ec6987909e1adf8eac902f9",
+    "wallets_features.csv": "317daca2810c355ddfdb8c0dab34cf11d1aa90567fe975090c7e5a901386eb77",
+    "BERT4ETH_normal.zip": "4dfdcb16d33c1869598f4a49b3c1cbec6cb86d156951285876be25e393fb8801",
+    "BERT4ETH_phish.zip": "383bbf12ccbbb7318c7b816a9912f9467e167af9e9646d22d16c5b7acd42df96",
+    "phisher_account.txt": "20da95b41fe6bb68e1b4782e5843eca07f9337597eee87a20e36df2f0aa730c9"
+  },
+  "historical_record_paths_byte_identical": [
+    "analysis/reconstruct_wallet_experiments.py",
+    "analysis/bert4eth_causal_replication.py",
+    "results/MASTER_RESULTS.csv",
+    "results/ethereum_56day/MASTER_EXTERNAL_RESULTS.csv"
+  ],
+  "bitcoin_input_comparison": {
+    "cohorts": {
+      "test": {
+        "size": 56053,
+        "sum": 2155
+      },
+      "train": {
+        "size": 152613,
+        "sum": 7624
+      },
+      "validation": {
+        "size": 34217,
+        "sum": 2771
+      }
+    },
+    "changed_test_wallets": 403,
+    "post_cutoff_test_wallets": 403,
+    "lifetime_endpoint": 49,
+    "post_cutoff_invariance": "passed",
+    "ordered_input_digests": {
+      "test": {
+        "identity_sha256": "e2f22191d579395c9f5b2e4b3eb77bd814e80e7e742d7acb91d0b6e0dd9eb760",
+        "rows": 56053,
+        "positives": 2155,
+        "shared_feature_values_sha256": "9594de22278ffc1a04cc90c95a2452b666ec14590a86425c00d98c5d3859f0db",
+        "shared_feature_dtypes": {
+          "unique_transactions": "int64",
+          "incoming_transactions": "int64",
+          "outgoing_transactions": "int64",
+          "active_steps": "int64",
+          "address_event_count": "int64",
+          "event_rate": "float64",
+          "incoming_event_fraction": "float64",
+          "last_event_lag": "int16",
+          "in_counterparties": "float64",
+          "out_counterparties": "float64",
+          "total_counterparties": "int64",
+          "in_pair_events": "float64",
+          "out_pair_events": "float64",
+          "in_repeat_fraction": "float64",
+          "out_repeat_fraction": "float64",
+          "reciprocal_counterparties": "int64",
+          "reciprocal_fraction": "float64",
+          "max_in_concentration": "float64",
+          "max_out_concentration": "float64",
+          "counterparty_diversity": "float64"
+        }
+      },
+      "train": {
+        "identity_sha256": "a03ca6e1113e55317218ccf26211bc143b908596d61a8bc6bd44899feefe0eb5",
+        "rows": 152613,
+        "positives": 7624,
+        "shared_feature_values_sha256": "9ce076c03dbc83dc09c767147c2bcf3a1d6d20ee72d55a2041475e2a3307827f",
+        "shared_feature_dtypes": {
+          "unique_transactions": "int64",
+          "incoming_transactions": "int64",
+          "outgoing_transactions": "int64",
+          "active_steps": "int64",
+          "address_event_count": "int64",
+          "event_rate": "float64",
+          "incoming_event_fraction": "float64",
+          "last_event_lag": "int16",
+          "in_counterparties": "float64",
+          "out_counterparties": "float64",
+          "total_counterparties": "int64",
+          "in_pair_events": "float64",
+          "out_pair_events": "float64",
+          "in_repeat_fraction": "float64",
+          "out_repeat_fraction": "float64",
+          "reciprocal_counterparties": "int64",
+          "reciprocal_fraction": "float64",
+          "max_in_concentration": "float64",
+          "max_out_concentration": "float64",
+          "counterparty_diversity": "float64"
+        }
+      },
+      "validation": {
+        "identity_sha256": "3580b28d3ce58641dfe7232cebb3a7c4fe07f5671855c42f2dc0ad8afb964190",
+        "rows": 34217,
+        "positives": 2771,
+        "shared_feature_values_sha256": "59d8f32e40a171f5039ebf3ee155f0b85538c03b26a68d11dec98e86996c7e26",
+        "shared_feature_dtypes": {
+          "unique_transactions": "int64",
+          "incoming_transactions": "int64",
+          "outgoing_transactions": "int64",
+          "active_steps": "int64",
+          "address_event_count": "int64",
+          "event_rate": "float64",
+          "incoming_event_fraction": "float64",
+          "last_event_lag": "int16",
+          "in_counterparties": "float64",
+          "out_counterparties": "float64",
+          "total_counterparties": "int64",
+          "in_pair_events": "float64",
+          "out_pair_events": "float64",
+          "in_repeat_fraction": "float64",
+          "out_repeat_fraction": "float64",
+          "reciprocal_counterparties": "int64",
+          "reciprocal_fraction": "float64",
+          "max_in_concentration": "float64",
+          "max_out_concentration": "float64",
+          "counterparty_diversity": "float64"
+        }
+      }
+    },
+    "published_reconstruction_and_revision_common_matrices": "exact",
+    "sources": {
+      "AddrTx_edgelist.csv": "f5f903f752387f66a1bccaeff54e293b2e8470fcddf5eb56b88aa06fd23a8f3b",
+      "TxAddr_edgelist.csv": "9f5afbdde7bc3d91fb7a4655be55799d6504cd0063ae55a0753a5a41189932b8",
+      "txs_features.csv": "2db326ec8ddb68f1d810c1834e1ff62e0a8300378f0984a1e3b2ca82a439821b",
+      "wallets_classes.csv": "4e5132c99f941666bf1fefd4100a1428d339c9252ec6987909e1adf8eac902f9",
+      "wallets_features.csv": "317daca2810c355ddfdb8c0dab34cf11d1aa90567fe975090c7e5a901386eb77"
+    }
+  },
+  "ethereum_sample_sha256_matches_historical_record": "9290d93d26e2efb6644bb1f22cc85217ce7b17f81d07ac9681f7b6912973aafc",
+  "ethereum_script_line_endings": {
+    "bert4eth_causal_replication.py": {
+      "git_lf_sha256": "9ab588981cef2808acf26b24f39be14f7c67683794554bfb8464fcaab055e0d7",
+      "windows_checkout_sha256": "317ef29890cf381d2cdcf89ced9428d5ff3ac17041422fff97dcd9c7cb20a70a"
+    },
+    "bert4eth_external_protocol.json": {
+      "git_lf_sha256": "5ad2426c3f1deaf8e758f11f5baade76783fb7ab51a0675138aee9c6957d84bc",
+      "windows_checkout_sha256": "e00961231e591f425da75930d930154375329e360a2ea1af3275457299178b88"
+    }
+  },
+  "regenerated_bitcoin_groups_exact_scores": 21,
+  "regenerated_ethereum_groups_exact_scores": 12,
+  "independent_feature_checks": {
+    "structural_activity_exact_wallets": 242883,
+    "independent_counterparty_wallets": 796,
+    "changed_test_wallets": 403,
+    "test_components": 3437,
+    "positive_components": 60,
+    "largest_wallet_share": 0.8384386205912262,
+    "largest_positive_share": 0.8626450116009281
+  },
+  "regenerated_bitcoin_moving_block_rows": 9,
+  "threshold_sweep_rows": 150,
+  "test_label_permutation_check": "validation candidate grid and selection unchanged",
+  "reconciliation": {
+    "paired_rows": 20,
+    "new_current_rows": 13
+  },
+  "controlled_probes": {
+    "historical_recipe_max_abs_difference_by_dataset": {
+      "Bitcoin": 1.645764560742613e-08,
+      "Ethereum": 9.927728000791447e-09
+    },
+    "historical_recipe_max_abs_difference_by_metric": {
+      "Bitcoin": {
+        "ap": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.0,
+        "brier": 1.645764560742613e-08,
+        "p_at_1pct": 0.0,
+        "threshold": 0.0
+      },
+      "Ethereum": {
+        "ap": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.0,
+        "brier": 9.927728000791447e-09,
+        "p_at_1pct": 0.0,
+        "threshold": 0.0
+      }
+    },
+    "current_recipe_max_abs_difference_by_dataset": {
+      "Bitcoin": 0.0,
+      "Ethereum": 0.0
+    },
+    "current_recipe_max_abs_difference_by_metric": {
+      "Bitcoin": {
+        "ap": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.0,
+        "brier": 0.0,
+        "p_at_1pct": 0.0,
+        "threshold": 0.0
+      },
+      "Ethereum": {
+        "ap": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.0,
+        "brier": 0.0,
+        "p_at_1pct": 0.0,
+        "threshold": 0.0
+      }
+    },
+    "current_score_digests_matched": 12,
+    "seed97_matching_score_digests": {
+      "Bitcoin": {
+        "current_recipe": [
+          "current_numpy_target",
+          "only_estimator_six",
+          "only_openmp_six",
+          "default_estimator_six_env"
+        ]
+      },
+      "Ethereum": {
+        "current_recipe": [
+          "only_openmp_six"
+        ],
+        "historical_recipe": [
+          "only_blas_six"
+        ]
+      }
+    },
+    "historical_replay_float64_brier_max_abs_difference": {
+      "Bitcoin": 5.551115123125783e-17,
+      "Ethereum": 5.551115123125783e-17
+    }
+  }
+}

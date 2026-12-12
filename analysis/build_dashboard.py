@@ -1,11 +1,11 @@
 """Package the static dashboard with data from the tracked result CSVs."""
 
 import argparse
-import csv
 import json
 from pathlib import Path
 from shutil import copy2
 
+from combine_experiments import read_csv, write_combined
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = {"XGBoost", "MLP"}
@@ -13,11 +13,6 @@ FEATURES = {"activity", "activity_sna"}
 OBJECTIVES = {
     "tet_activity_sna", "dual_tet_activity_sna", "cons_tet_activity_sna", "pc_tet_activity_sna"
 }
-
-
-def read_csv(path):
-    with path.open(encoding="utf-8", newline="") as source:
-        return list(csv.DictReader(source))
 
 
 def metrics(row, **fields):
@@ -56,7 +51,30 @@ def dashboard_data(results):
     test, = (row for row in read_csv(ethereum_dir / "cohort_counts.csv") if row["split"] == "test")
     ethereum_cohort = {"total": int(test["0"]) + int(test["1"]), "positives": int(test["1"])}
 
+    revision = results.parent / "revision"
+    bitcoin_matched = read_csv(revision / "bitcoin_metrics.csv")
+    ethereum_matched = read_csv(revision / "ethereum_metrics.csv")
+    bitcoin_test = json.loads((revision / "bitcoin_manifest.json").read_text(encoding="utf-8"))["cohorts"]["test"]
+    ethereum_test, = (
+        row for row in json.loads((revision / "ethereum_source_manifest.json").read_text(encoding="utf-8"))["cohort_counts"]
+        if row["split"] == "test"
+    )
+
     return {
+        "bitcoin-matched": {
+            "cohort": {"total": bitcoin_test["size"], "positives": bitcoin_test["sum"]},
+            "rows": [
+                metrics({**row, "model": row["learner"]}, feature=row["features"]) for row in bitcoin_matched
+                if row["learner"] in {"XGBoost", "HGB"} and row["features"] in FEATURES
+            ],
+        },
+        "ethereum-matched": {
+            "cohort": {"total": ethereum_test["0"] + ethereum_test["1"], "positives": ethereum_test["1"]},
+            "rows": [
+                metrics({**row, "model": row["learner"]}, feature=row["features"]) for row in ethereum_matched
+                if row["learner"] in MODELS and row["features"] in FEATURES
+            ],
+        },
         "bitcoin-wallet": {
             "cohort": cohort(primary),
             "rows": [metrics(row, feature=row["feature_set"]) for row in primary],
@@ -106,6 +124,7 @@ def main():
         raise ValueError(f"No source rows for: {', '.join(empty)}")
     payload = json.dumps(data, ensure_ascii=True, allow_nan=False, separators=(",", ":"))
     args.output.mkdir(parents=True, exist_ok=True)
+    write_combined(ROOT, args.output / "combined_metrics.csv")
     for filename in ("index.html", "style.css", "dashboard.js", "icon.png"):
         copy2(ROOT / "dashboard" / filename, args.output / filename)
     (args.output / "results.js").write_text(f"const walletResults = {payload};\n", encoding="utf-8")

@@ -1,0 +1,377 @@
+{
+  "description": "Records from the completed controlled replays. This export performs no model training.",
+  "qualification": "Historical original per-address prediction files and runtime thread telemetry were unavailable. The replay setting labelled historical_recipe was compared with the recorded historical aggregates.",
+  "checksum_convention": "SHA-256 of ordered NumPy C-contiguous value bytes in their recorded dtype for predictions; matrix digests use DataFrame.to_numpy() in the listed feature order. File digests cover whole files.",
+  "matrices": {
+    "bitcoin": {
+      "input_file": "bitcoin_audit_inputs.parquet",
+      "input_file_sha256": "13e74c3e1ac576b53fdd312986e960931ba8d84daa11a3a441b88d3704f122a3",
+      "ordered_feature_columns": {
+        "activity": [
+          "unique_transactions",
+          "incoming_transactions",
+          "outgoing_transactions",
+          "active_steps",
+          "address_event_count",
+          "event_rate",
+          "incoming_event_fraction",
+          "last_event_lag"
+        ],
+        "activity_sna": [
+          "unique_transactions",
+          "incoming_transactions",
+          "outgoing_transactions",
+          "active_steps",
+          "address_event_count",
+          "event_rate",
+          "incoming_event_fraction",
+          "last_event_lag",
+          "in_counterparties",
+          "out_counterparties",
+          "total_counterparties",
+          "in_pair_events",
+          "out_pair_events",
+          "in_repeat_fraction",
+          "out_repeat_fraction",
+          "reciprocal_counterparties",
+          "reciprocal_fraction",
+          "max_in_concentration",
+          "max_out_concentration",
+          "counterparty_diversity"
+        ]
+      },
+      "splits": {
+        "train": {
+          "ordered_cohort": {
+            "rows": 152613,
+            "positive": 7624,
+            "sha256": "2009ab010249c856c1a2b98b0067c25d65e3561dc4040e3915f491f420a7699e"
+          },
+          "feature_dtypes": {
+            "unique_transactions": "int64",
+            "incoming_transactions": "int64",
+            "outgoing_transactions": "int64",
+            "active_steps": "int64",
+            "address_event_count": "int64",
+            "event_rate": "float64",
+            "incoming_event_fraction": "float64",
+            "last_event_lag": "int16",
+            "in_counterparties": "float64",
+            "out_counterparties": "float64",
+            "total_counterparties": "int64",
+            "in_pair_events": "float64",
+            "out_pair_events": "float64",
+            "in_repeat_fraction": "float64",
+            "out_repeat_fraction": "float64",
+            "reciprocal_counterparties": "int64",
+            "reciprocal_fraction": "float64",
+            "max_in_concentration": "float64",
+            "max_out_concentration": "float64",
+            "counterparty_diversity": "float64"
+          },
+          "matrix_sha256": {
+            "activity": "ed5ddaabe121e3478d7e9ff93ac867ea7035ff7d6e2b746ccaddf503097c9369",
+            "activity_sna": "9ce076c03dbc83dc09c767147c2bcf3a1d6d20ee72d55a2041475e2a3307827f"
+          }
+        },
+        "validation": {
+          "ordered_cohort": {
+            "rows": 34217,
+            "positive": 2771,
+            "sha256": "e7edb10a79e89f15ca8239513e318ddc8cc5ddf649386f27207d9638b8398e30"
+          },
+          "feature_dtypes": {
+            "unique_transactions": "int64",
+            "incoming_transactions": "int64",
+            "outgoing_transactions": "int64",
+            "active_steps": "int64",
+            "address_event_count": "int64",
+            "event_rate": "float64",
+            "incoming_event_fraction": "float64",
+            "last_event_lag": "int16",
+            "in_counterparties": "float64",
+            "out_counterparties": "float64",
+            "total_counterparties": "int64",
+            "in_pair_events": "float64",
+            "out_pair_events": "float64",
+            "in_repeat_fraction": "float64",
+            "out_repeat_fraction": "float64",
+            "reciprocal_counterparties": "int64",
+            "reciprocal_fraction": "float64",
+            "max_in_concentration": "float64",
+            "max_out_concentration": "float64",
+            "counterparty_diversity": "float64"
+          },
+          "matrix_sha256": {
+            "activity": "a79ef862d7082a15e84af895ff07f3e1d4f38d5661c16831ae404b6408b4ef03",
+            "activity_sna": "59d8f32e40a171f5039ebf3ee155f0b85538c03b26a68d11dec98e86996c7e26"
+          }
+        },
+        "test": {
+          "ordered_cohort": {
+            "rows": 56053,
+            "positive": 2155,
+            "sha256": "8e216dcc6ed5f9810d9c855e93553cf580658da704e4266e4dcab6e8da4bbc03"
+          },
+          "feature_dtypes": {
+            "unique_transactions": "int64",
+            "incoming_transactions": "int64",
+            "outgoing_transactions": "int64",
+            "active_steps": "int64",
+            "address_event_count": "int64",
+            "event_rate": "float64",
+            "incoming_event_fraction": "float64",
+            "last_event_lag": "int16",
+            "in_counterparties": "float64",
+            "out_counterparties": "float64",
+            "total_counterparties": "int64",
+            "in_pair_events": "float64",
+            "out_pair_events": "float64",
+            "in_repeat_fraction": "float64",
+            "out_repeat_fraction": "float64",
+            "reciprocal_counterparties": "int64",
+            "reciprocal_fraction": "float64",
+            "max_in_concentration": "float64",
+            "max_out_concentration": "float64",
+            "counterparty_diversity": "float64"
+          },
+          "matrix_sha256": {
+            "activity": "f15a722f0caee06dec50d73c5ad9f61349c83b12fba4490f7e40982d56bccfbd",
+            "activity_sna": "9594de22278ffc1a04cc90c95a2452b666ec14590a86425c00d98c5d3859f0db"
+          }
+        }
+      }
+    },
+    "ethereum": {
+      "input_file": "wallet_samples.parquet",
+      "input_file_sha256": "9290d93d26e2efb6644bb1f22cc85217ce7b17f81d07ac9681f7b6912973aafc",
+      "ordered_feature_columns": {
+        "activity": [
+          "unique_transactions",
+          "incoming_transactions",
+          "outgoing_transactions",
+          "active_steps",
+          "address_event_count",
+          "event_rate",
+          "incoming_event_fraction",
+          "last_event_lag"
+        ],
+        "activity_sna": [
+          "unique_transactions",
+          "incoming_transactions",
+          "outgoing_transactions",
+          "active_steps",
+          "address_event_count",
+          "event_rate",
+          "incoming_event_fraction",
+          "last_event_lag",
+          "in_counterparties",
+          "out_counterparties",
+          "total_counterparties",
+          "in_pair_events",
+          "out_pair_events",
+          "in_repeat_fraction",
+          "out_repeat_fraction",
+          "reciprocal_counterparties",
+          "reciprocal_fraction",
+          "max_in_concentration",
+          "max_out_concentration",
+          "counterparty_diversity"
+        ]
+      },
+      "splits": {
+        "train": {
+          "ordered_cohort": {
+            "rows": 18148,
+            "positive": 2808,
+            "sha256": "485bd77ab66711b4fc1bf2bc7c33e00811196eb0d31fd0bf7e132c399082632f"
+          },
+          "feature_dtypes": {
+            "unique_transactions": "int64",
+            "incoming_transactions": "float64",
+            "outgoing_transactions": "float64",
+            "active_steps": "int64",
+            "address_event_count": "int64",
+            "event_rate": "float64",
+            "incoming_event_fraction": "float64",
+            "last_event_lag": "int64",
+            "in_counterparties": "float64",
+            "out_counterparties": "float64",
+            "total_counterparties": "int64",
+            "in_pair_events": "float64",
+            "out_pair_events": "float64",
+            "in_repeat_fraction": "float64",
+            "out_repeat_fraction": "float64",
+            "reciprocal_counterparties": "float64",
+            "reciprocal_fraction": "float64",
+            "max_in_concentration": "float64",
+            "max_out_concentration": "float64",
+            "counterparty_diversity": "float64"
+          },
+          "matrix_sha256": {
+            "activity": "765b399835fd09cee06e99115ae16778995808c7de1e1cd9158627e72eb22be9",
+            "activity_sna": "47f2174563f25a0cb8cc9db8fbafcfccfab4a428972f7c0b55b75969bd5d572b"
+          }
+        },
+        "test": {
+          "ordered_cohort": {
+            "rows": 3760,
+            "positive": 136,
+            "sha256": "f97727a131342247384c72ff22bcbe93b8d4da68e2d6b9741c6c608d59b013e8"
+          },
+          "feature_dtypes": {
+            "unique_transactions": "int64",
+            "incoming_transactions": "float64",
+            "outgoing_transactions": "float64",
+            "active_steps": "int64",
+            "address_event_count": "int64",
+            "event_rate": "float64",
+            "incoming_event_fraction": "float64",
+            "last_event_lag": "int64",
+            "in_counterparties": "float64",
+            "out_counterparties": "float64",
+            "total_counterparties": "int64",
+            "in_pair_events": "float64",
+            "out_pair_events": "float64",
+            "in_repeat_fraction": "float64",
+            "out_repeat_fraction": "float64",
+            "reciprocal_counterparties": "float64",
+            "reciprocal_fraction": "float64",
+            "max_in_concentration": "float64",
+            "max_out_concentration": "float64",
+            "counterparty_diversity": "float64"
+          },
+          "matrix_sha256": {
+            "activity": "16dbb005d7d90ab88d78100a7b2a068edde5ba36c006bc548debdec328815df2",
+            "activity_sna": "38229b9a42924a961cfa9e4a58ba2f7fb16d9b1d321b41b8d865aae28b0db360"
+          }
+        },
+        "validation": {
+          "ordered_cohort": {
+            "rows": 3650,
+            "positive": 122,
+            "sha256": "d83a30bc6406fe27116c5c36aa2cf38050dc6433c603f8e3f2e3409516774133"
+          },
+          "feature_dtypes": {
+            "unique_transactions": "int64",
+            "incoming_transactions": "float64",
+            "outgoing_transactions": "float64",
+            "active_steps": "int64",
+            "address_event_count": "int64",
+            "event_rate": "float64",
+            "incoming_event_fraction": "float64",
+            "last_event_lag": "int64",
+            "in_counterparties": "float64",
+            "out_counterparties": "float64",
+            "total_counterparties": "int64",
+            "in_pair_events": "float64",
+            "out_pair_events": "float64",
+            "in_repeat_fraction": "float64",
+            "out_repeat_fraction": "float64",
+            "reciprocal_counterparties": "float64",
+            "reciprocal_fraction": "float64",
+            "max_in_concentration": "float64",
+            "max_out_concentration": "float64",
+            "counterparty_diversity": "float64"
+          },
+          "matrix_sha256": {
+            "activity": "2ffc481df34f10e5ea17c9a3d5867f10035add7fe340d3a1e8d3547382c42377",
+            "activity_sna": "e930fcafb57b44337df949c6f305a0aa3df3f3b29f523a888f3da0ada82644e1"
+          }
+        }
+      }
+    }
+  },
+  "profiles": {
+    "bitcoin_current_numpy_target": {
+      "dataset": "bitcoin",
+      "matrix_manifest_key": "bitcoin",
+      "stored_model_rows": 1,
+      "record_metrics_sha256": "9c82999409318d152cb67a28e18b96115f214c1ee5b7fbdd5352a3df2ea47dbf",
+      "record_settings_sha256": "3cc3e0b6bfee90adc153d8b8cb6c5d49b962ad252875f206ffe3314900504580",
+      "local_prediction_container_sha256": "ef7484d600cbc127e827f741988a70716b4ae69ac024a3344b6bc4393fb89b8f",
+      "validation_test_prediction_digests_and_alert_counts_verified": true
+    },
+    "bitcoin_current_recipe": {
+      "dataset": "bitcoin",
+      "matrix_manifest_key": "bitcoin",
+      "stored_model_rows": 6,
+      "record_metrics_sha256": "511743224a3e00e3d4d713c8ecaa771cc0db13b56b518c0d7dc6726e8f6b02ab",
+      "record_settings_sha256": "1dd7c8e6fc1b13d4354eb186a3fa57d96af5255e2109c4dadee75dded8c2e09e",
+      "local_prediction_container_sha256": "aa4c8fd986ed230d2c52d109242d2f16e647248d0188f1476cd5ba5e331fdc86",
+      "validation_test_prediction_digests_and_alert_counts_verified": true
+    },
+    "bitcoin_default_estimator_six_env": {
+      "dataset": "bitcoin",
+      "matrix_manifest_key": "bitcoin",
+      "stored_model_rows": 1,
+      "record_metrics_sha256": "353c9f4c8ab22e5df6e30def8ad12d5c22ea99e38c8dae35c5f2014b73a72a6a",
+      "record_settings_sha256": "0d0f7374284cff11d28b8375544cd2b73cf2e8df74cb8cced59918b4e164c8e1",
+      "local_prediction_container_sha256": "ef7484d600cbc127e827f741988a70716b4ae69ac024a3344b6bc4393fb89b8f",
+      "validation_test_prediction_digests_and_alert_counts_verified": true
+    },
+    "bitcoin_historical_recipe": {
+      "dataset": "bitcoin",
+      "matrix_manifest_key": "bitcoin",
+      "stored_model_rows": 6,
+      "record_metrics_sha256": "be30aa859850bb49ca0e5710ebc4e482e9ec2ff790874cb1928c6cf81ba16251",
+      "record_settings_sha256": "9f768d3d637e626f3491a5da66967916c5ed4845836991c9d8d38af0ea85571b",
+      "local_prediction_container_sha256": "e62a3c90cd527fdd188f387723228aacb17086d4b21e82ac506cf30ad48ce246",
+      "validation_test_prediction_digests_and_alert_counts_verified": true
+    },
+    "bitcoin_only_estimator_six": {
+      "dataset": "bitcoin",
+      "matrix_manifest_key": "bitcoin",
+      "stored_model_rows": 1,
+      "record_metrics_sha256": "e842f97a2817d8c2677fc6131831f5c13a94eb7179f2b44d2b13fbc936909272",
+      "record_settings_sha256": "526ed55ca96b0c2605d3275092704d6c83ad7a1ad7222c4a8dfe9c859c13b172",
+      "local_prediction_container_sha256": "ef7484d600cbc127e827f741988a70716b4ae69ac024a3344b6bc4393fb89b8f",
+      "validation_test_prediction_digests_and_alert_counts_verified": true
+    },
+    "bitcoin_only_openmp_six": {
+      "dataset": "bitcoin",
+      "matrix_manifest_key": "bitcoin",
+      "stored_model_rows": 1,
+      "record_metrics_sha256": "9b6911aebc16f3d68f80fa61417ed5ed8be06e1a73fa2a1a7f74626ff0909878",
+      "record_settings_sha256": "898070747d5d15a80b2e919f0f4192f76b489f06f3a6ac8ffda5370542d32060",
+      "local_prediction_container_sha256": "ef7484d600cbc127e827f741988a70716b4ae69ac024a3344b6bc4393fb89b8f",
+      "validation_test_prediction_digests_and_alert_counts_verified": true
+    },
+    "ethereum_current_recipe": {
+      "dataset": "ethereum",
+      "matrix_manifest_key": "ethereum",
+      "stored_model_rows": 6,
+      "record_metrics_sha256": "5fa158877314ec8cc41ac6f30a8593c77ef7775fce1922695f543bb0fd3df7f6",
+      "record_settings_sha256": "453d61a59a634c4fef154180d8fb377e5b0db986171082bac0647213753a17b9",
+      "local_prediction_container_sha256": "b67216edb950d47fd600773d6e2f02153ce9e39b73eeb0db6e064699c647e622",
+      "validation_test_prediction_digests_and_alert_counts_verified": true
+    },
+    "ethereum_historical_recipe": {
+      "dataset": "ethereum",
+      "matrix_manifest_key": "ethereum",
+      "stored_model_rows": 6,
+      "record_metrics_sha256": "29ba97dcbfbc7b388ed14e5baa44f0ece3a004a159a1b522ddd3724964c22a4b",
+      "record_settings_sha256": "d2e07119983e7ae879edd21f080523b3d72068882fb33a801d72760d5c56f858",
+      "local_prediction_container_sha256": "5891d21a2579fc2d70966608122144dea1f1a2a1fa54c18be958f02363e01df4",
+      "validation_test_prediction_digests_and_alert_counts_verified": true
+    },
+    "ethereum_only_blas_six": {
+      "dataset": "ethereum",
+      "matrix_manifest_key": "ethereum",
+      "stored_model_rows": 1,
+      "record_metrics_sha256": "94562f921eaf80c3e97f462c77ff17258b4ab676b27544226d3737b8c2c0c2fd",
+      "record_settings_sha256": "bd825c6571b64b22ec6e1b4e8fbc3ff033ea3244cdf3de05cc15bfac5a40a091",
+      "local_prediction_container_sha256": "963c425e22657732fb65b024d0f8a4bc1d98f874f5c39e5c7778f41d893ae2f8",
+      "validation_test_prediction_digests_and_alert_counts_verified": true
+    },
+    "ethereum_only_openmp_six": {
+      "dataset": "ethereum",
+      "matrix_manifest_key": "ethereum",
+      "stored_model_rows": 1,
+      "record_metrics_sha256": "5d68e1421980daad3df1c1b7bc393b9a1208e7d825ef92e17c978f9cc574fc4b",
+      "record_settings_sha256": "6e2c508ead873e19b7de670b51ab074f4fbca01e629909c826523020893d2960",
+      "local_prediction_container_sha256": "2c3ab0417942ee982ba026f19abdfeea4ae91a303d4dfa5445090b5fbf8a31d7",
+      "validation_test_prediction_digests_and_alert_counts_verified": true
+    }
+  }
+}

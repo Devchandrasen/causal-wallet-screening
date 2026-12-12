@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Cite this software repository using the metadata below."
-title: "Causal Wallet Screening"
+title: "Cutoff-Safe Counterparty Features and Temporal Models"
 type: software
 license: MIT
 authors:
@@ -11,5 +11,6 @@ authors:
   - family-names: Pandey
     given-names: Stuti
 repository-code: "https://github.com/Devchandrasen/causal-wallet-screening"
-date-released: 2026-10-03
+version: 2.0.0
+date-released: 2026-12-12
 abstract: "Wallet-screening software, reproducible charts and aggregate evaluation records for Bitcoin and Ethereum datasets."

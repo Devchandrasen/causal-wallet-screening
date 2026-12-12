@@ -1,0 +1,2 @@
+# The replay manifest records SHA-256 digests of the original file bytes.
+verification/replays/* -text whitespace=cr-at-eol

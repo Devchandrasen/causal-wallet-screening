@@ -1,0 +1,93 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.8.0",
+    "xgboost": "3.2.0",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU"
+  },
+  "logical_processors": 20,
+  "threads_environment": {
+    "OMP_NUM_THREADS": "6",
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null,
+    "OMP_DYNAMIC": null,
+    "OMP_THREAD_LIMIT": null
+  },
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 6,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 6,
+      "prefix": "vcomp",
+      "version": null
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 6,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.31.dev",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 6,
+      "prefix": "libiomp",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libiomp",
+      "version": null
+    }
+  ],
+  "explicit_pool_limit": null,
+  "estimator_parameters": {
+    "n_estimators": 350,
+    "max_depth": 4,
+    "learning_rate": 0.04,
+    "subsample": 0.9,
+    "colsample_bytree": 0.9,
+    "min_child_weight": 2,
+    "reg_lambda": 2,
+    "scale_pos_weight": 19.017444910807974,
+    "n_jobs": -1,
+    "tree_method": "hist"
+  },
+  "target_container": "numpy array",
+  "ordered_cohorts": {
+    "train": {
+      "rows": 152613,
+      "positive": 7624,
+      "sha256": "2009ab010249c856c1a2b98b0067c25d65e3561dc4040e3915f491f420a7699e"
+    },
+    "validation": {
+      "rows": 34217,
+      "positive": 2771,
+      "sha256": "e7edb10a79e89f15ca8239513e318ddc8cc5ddf649386f27207d9638b8398e30"
+    },
+    "test": {
+      "rows": 56053,
+      "positive": 2155,
+      "sha256": "8e216dcc6ed5f9810d9c855e93553cf580658da704e4266e4dcab6e8da4bbc03"
+    }
+  }
+}

@@ -18,7 +18,19 @@ const temporalModels = [
 ];
 const models = ["XGBoost", "MLP"];
 const metricTitles = { ap: "Average precision", p_at_1pct: "Precision at 1%" };
+const defaultChart = "bitcoin-matched";
 const charts = {
+  "bitcoin-matched": {
+    title: "Matched Bitcoin wallet screening", dataset: "Elliptic++ · Bitcoin",
+    description: "Four-step rerun on matched test addresses with activity and cutoff-safe counterparty features.",
+    kind: "comparison", csv: "../revision/bitcoin_metrics.csv", positives: "Labeled illicit",
+    models: ["XGBoost", "HGB"],
+  },
+  "ethereum-matched": {
+    title: "Matched Ethereum wallet screening", dataset: "BERT4ETH archives · Ethereum",
+    description: "56-day tabular rerun on matched test addresses using the recorded execution settings.",
+    kind: "comparison", csv: "../revision/ethereum_metrics.csv", positives: "Labeled phishing",
+  },
   "bitcoin-wallet": {
     title: "Bitcoin wallet screening", dataset: "Elliptic++ · Bitcoin",
     description: "Feature comparison at four time steps on the chronological test set.",
@@ -177,7 +189,7 @@ function comparison(rows, metric, id) {
     ? [comparisonFeatures[0], { key: "activity_relation", label: "Activity + relationship features", style: "enhanced" }]
     : comparisonFeatures;
   const format = metricFormatter(metric);
-  const labels = models.filter((model) => rows.some((row) => row.model === model));
+  const labels = (charts[id].models ?? models).filter((model) => rows.some((row) => row.model === model));
   const groups = labels.map((model) => ({
     label: model,
     items: features.map((feature) => {
@@ -372,7 +384,7 @@ function updateFilters(meta, rows) {
   document.querySelector('input[name="metric"][value="ap"]').checked = true;
   const controls = [];
   if (["comparison", "bootstrap"].includes(meta.kind)) {
-    const candidates = models.filter((model) => rows.some((row) => row.model === model));
+    const candidates = (meta.models ?? models).filter((model) => rows.some((row) => row.model === model));
     controls.push(selectFilter("model", "Model", [["all", "All models"], ...candidates.map((model) => [model, model])]));
   }
   if (meta.kind === "temporal") {
@@ -434,7 +446,7 @@ function openChart(id, focus = false) {
   byId("dataset").textContent = meta.dataset;
   byId("chart-title").textContent = meta.title;
   byId("chart-description").textContent = meta.description;
-  byId("source").href = resultsUrl + meta.csv;
+  byId("source").href = new URL(meta.csv, resultsUrl).href;
   updateFilters(meta, rows);
   render();
   byId("results").hidden = false;
@@ -460,10 +472,10 @@ function download() {
 
 try {
   const initialId = location.hash.slice(1);
-  openChart(Object.hasOwn(charts, initialId) ? initialId : "bitcoin-wallet");
+  openChart(Object.hasOwn(charts, initialId) ? initialId : defaultChart);
   window.addEventListener("hashchange", () => {
     const id = location.hash.slice(1);
-    if (!id && activeId !== "bitcoin-wallet") openChart("bitcoin-wallet", true);
+    if (!id && activeId !== defaultChart) openChart(defaultChart, true);
     else if (Object.hasOwn(charts, id) && id !== activeId) openChart(id, true);
   });
   document.querySelector(".filters").addEventListener("change", render);

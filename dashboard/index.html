@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore six Bitcoin and Ethereum wallet-screening evaluations with filters, chart values, and CSV exports.">
+  <meta name="description" content="Explore matched and historical Bitcoin and Ethereum wallet-screening evaluations with filters, chart values, and CSV exports.">
   <meta name="theme-color" content="#102422">
-  <title>Causal Wallet Screening · Results Dashboard</title>
+  <title>Cutoff-Safe Counterparty Features and Temporal Models</title>
   <link rel="icon" href="icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <script src="results.js" defer></script>
@@ -15,13 +15,18 @@
   <a class="skip-link" href="#main">Skip to results</a>
   <div class="shell">
     <aside class="rail">
-      <a class="brand" href="#bitcoin-wallet">
+      <a class="brand" href="#bitcoin-matched">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>Causal Wallet<br> Screening</span>
+        <span>Wallet screening</span>
       </a>
       <nav aria-label="Results charts">
         <div class="nav-group">
-          <p>Wallet benchmarks</p>
+          <p>Matched reruns</p>
+          <a href="#bitcoin-matched"><span class="nav-icon comparison" aria-hidden="true"></span>Matched Bitcoin</a>
+          <a href="#ethereum-matched"><span class="nav-icon comparison" aria-hidden="true"></span>Matched Ethereum</a>
+        </div>
+        <div class="nav-group">
+          <p>Historical benchmarks</p>
           <a href="#bitcoin-wallet"><span class="nav-icon comparison" aria-hidden="true"></span>Bitcoin screening</a>
           <a href="#ethereum-wallet"><span class="nav-icon comparison" aria-hidden="true"></span>Ethereum screening</a>
         </div>
@@ -37,8 +42,12 @@
     </aside>
     <main id="main" class="workspace" tabindex="-1">
       <header class="page-header">
-        <h1>Wallet screening results</h1>
-        <p>Explore Bitcoin and Ethereum model performance by feature set, observation window, and seed.</p>
+        <h1>Cutoff-Safe Counterparty Features and Temporal Models</h1>
+        <p>Explore matched reruns and historical benchmarks by feature set, observation window, and seed.</p>
+        <div class="project-links">
+          <a href="combined_metrics.csv" download>Download combined metrics</a>
+          <a href="https://github.com/Devchandrasen/causal-wallet-screening/tree/main/verification">Verification records</a>
+        </div>
       </header>
       <p id="status" role="status">Loading results…</p>
       <noscript><p>Enable JavaScript to use the chart filters, or open the <a href="https://github.com/Devchandrasen/causal-wallet-screening/tree/main/results">aggregate results</a>.</p></noscript>

@@ -1,10 +1,24 @@
-# Causal Wallet Screening
+# Cutoff-Safe Counterparty Features and Temporal Models
 
 Python tools for building wallet activity and counterparty features from transactions observed by a wallet-specific cutoff. The repository includes Bitcoin and Ethereum evaluation pipelines, aggregate metrics, and scripts for regenerating the charts.
 
-## Matched wallet-screening revision
+[Interactive dashboard](https://devchandrasen.github.io/causal-wallet-screening/) · [Combined metrics](results/combined_metrics.csv) · [GitHub release](https://github.com/Devchandrasen/causal-wallet-screening/releases/tag/v2.0.0) · [Run the pipelines](#run-the-pipelines)
 
-The [revision results](revision/) contain the four-step Bitcoin matched comparison, the released wallet-feature audit, the validation-threshold sweep, paired cutoff-block sensitivity, and the rerun of the 56-day Ethereum tabular models. The [reconciliation table](revision/reconciliation.csv) records differences from the earlier runs.
+## Experiment coverage
+
+| Campaign | Metric rows | Source |
+| --- | ---: | --- |
+| Historical Bitcoin, transaction controls, and completed-profile transfer | 108 | [Metrics](results/MASTER_RESULTS.csv) |
+| Historical 56-day Ethereum tabular and temporal models | 36 | [Metrics](results/ethereum_56day/MASTER_EXTERNAL_RESULTS.csv) |
+| Matched four-step Bitcoin rerun and feature controls | 21 | [Metrics](revision/bitcoin_metrics.csv) |
+| Matched 56-day Ethereum tabular rerun | 12 | [Metrics](revision/ethereum_metrics.csv) |
+| Controlled XGBoost thread-setting replays | 30 | [Replay metrics](verification/xgboost_controlled_runs.csv) |
+
+The combined CSV contains 207 rows, each linked to its source file and CSV row. Campaign labels distinguish historical results, matched reruns, and controlled replays. Use `python analysis/combine_experiments.py` to rebuild the index. [Combined metrics](results/combined_metrics.csv)
+
+## Matched reruns and verification
+
+The matched experiments cover the released wallet-feature audit, the validation-threshold sweep, paired cutoff-block sensitivity, and 56-day Ethereum tabular models. The December verification records include the extended threshold sweep, selected operating points, per-seed reconciliation, and replay checksums. [Matched outputs](revision/) · [Verification records and rerun commands](verification/)
 
 With the pinned source data and dependencies listed below, run the following from the repository root.
 
@@ -17,9 +31,7 @@ python analysis/bert4eth_causal_replication.py tabular --output PATH_TO_NEW_ETHE
 
 Include the pinned Elliptic++ file wallets_features.csv for the audit. The cutoff-block analysis uses six CPU threads and 2,000 resamples by default. The Ethereum rerun used OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, and MKL_NUM_THREADS set to 6. Keep the generated address-level scores and fitted models in the local experiment directories. The code is distributed under the [MIT License](LICENSE). Source datasets remain under their respective providers' terms.
 
-[Earlier results dashboard](https://devchandrasen.github.io/causal-wallet-screening/) · [Results](#results) · [Regenerate the charts](#regenerate-the-charts) · [Run the pipelines](#run-the-pipelines) · [Repository layout](#repository-layout)
-
-## Results
+## Historical charts
 
 ### Bitcoin · Elliptic++
 
@@ -87,6 +99,8 @@ Each pipeline writes aggregate metrics and verification records to its run direc
 | [`dashboard/`](dashboard/) | Interactive chart interface for GitHub Pages |
 | [`results/`](results/) | 108 aggregate rows for Bitcoin, transaction controls, and completed-profile transfer, plus verification records |
 | [`results/ethereum_56day/`](results/ethereum_56day/) | 36 aggregate metric rows, cohort counts, bootstrap estimates, and verification records |
+| [`revision/`](revision/) | Matched Bitcoin and Ethereum runs, cutoff-block intervals, and the released-feature audit |
+| [`verification/`](verification/) | Controlled replay metrics, extended threshold checks, and reconciliation |
 | [`CITATION.cff`](CITATION.cff) | Software citation and contributor credits |
 
 Obtain the source datasets from their respective providers. Their terms apply.
