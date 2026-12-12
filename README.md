@@ -2,7 +2,7 @@
 
 Python tools for building wallet activity and counterparty features from transactions observed by a wallet-specific cutoff. The repository includes Bitcoin and Ethereum evaluation pipelines, aggregate metrics, and scripts for regenerating the charts.
 
-[Interactive dashboard](https://devchandrasen.github.io/cutoff-safe-counterparty-features-and-temporal-models/) · [Combined metrics](results/combined_metrics.csv) · [GitHub release](https://github.com/Devchandrasen/cutoff-safe-counterparty-features-and-temporal-models/releases/tag/v2.0.0) · [Run the pipelines](#run-the-pipelines)
+[Interactive dashboard](https://devchandrasen.github.io/cutoff-safe-counterparty-features-and-temporal-models/) · [Combined metrics](results/combined_metrics.csv) · [v2.0.0 ZIP](https://github.com/Devchandrasen/cutoff-safe-counterparty-features-and-temporal-models/releases/download/v2.0.0/cutoff-safe-counterparty-features-and-temporal-models-v2.0.0.zip) · [Run the pipelines](#run-the-pipelines)
 
 ## Experiment coverage
 
