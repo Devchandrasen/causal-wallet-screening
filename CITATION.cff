@@ -10,7 +10,7 @@ authors:
     given-names: Chandrasen
   - family-names: Pandey
     given-names: Stuti
-repository-code: "https://github.com/Devchandrasen/causal-wallet-screening"
+repository-code: "https://github.com/Devchandrasen/cutoff-safe-counterparty-features-and-temporal-models"
 version: 2.0.0
 date-released: 2026-12-12
 abstract: "Wallet-screening software, reproducible charts and aggregate evaluation records for Bitcoin and Ethereum datasets."

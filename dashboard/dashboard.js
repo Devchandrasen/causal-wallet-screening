@@ -1,6 +1,6 @@
 "use strict";
 
-const resultsUrl = "https://github.com/Devchandrasen/causal-wallet-screening/blob/main/results/";
+const resultsUrl = "https://github.com/Devchandrasen/cutoff-safe-counterparty-features-and-temporal-models/blob/main/results/";
 const ethereumMetrics = "ethereum_56day/MASTER_EXTERNAL_RESULTS.csv";
 const comparisonFeatures = [
   { key: "activity", label: "Activity only", style: "baseline" },
