@@ -4,6 +4,12 @@ Python tools for building wallet activity and counterparty features from transac
 
 [Interactive dashboard](https://devchandrasen.github.io/cutoff-safe-counterparty-features-and-temporal-models/) · [Combined metrics](results/combined_metrics.csv) · [v2.0.0 ZIP](https://github.com/Devchandrasen/cutoff-safe-counterparty-features-and-temporal-models/releases/download/v2.0.0/cutoff-safe-counterparty-features-and-temporal-models-v2.0.0.zip) · [Run the pipelines](#run-the-pipelines)
 
+## Code availability
+
+The repository provides experiment code, configurations, aggregate results, verification records, and instructions for reconstructing the data and rerunning the experiments. The software is distributed under the [MIT License](LICENSE).
+
+The public archive of version 2.0.0 excludes per-address predictions, fitted models, and raw datasets. [GitHub v2.0.0](https://github.com/Devchandrasen/cutoff-safe-counterparty-features-and-temporal-models/releases/tag/v2.0.0) · [Zenodo DOI 10.5281/zenodo.25125154](https://doi.org/10.5281/zenodo.25125154)
+
 ## Experiment coverage
 
 | Campaign | Metric rows | Source |
@@ -29,7 +35,7 @@ python analysis/bert4eth_causal_replication.py prepare --data PATH_TO_BERT4ETH_F
 python analysis/bert4eth_causal_replication.py tabular --output PATH_TO_NEW_ETHEREUM_RUN
 ~~~
 
-Include the pinned Elliptic++ file wallets_features.csv for the audit. The cutoff-block analysis uses six CPU threads and 2,000 resamples by default. The Ethereum rerun used OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, and MKL_NUM_THREADS set to 6. Keep the generated address-level scores and fitted models in the local experiment directories. The code is distributed under the [MIT License](LICENSE). Source datasets remain under their respective providers' terms.
+Include the pinned Elliptic++ file wallets_features.csv for the audit. The cutoff-block analysis uses six CPU threads and 2,000 resamples by default. The Ethereum rerun used OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, and MKL_NUM_THREADS set to 6. Keep the generated address-level scores and fitted models in the local experiment directories.
 
 ## Historical charts
 
